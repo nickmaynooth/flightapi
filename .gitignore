@@ -1,0 +1,11 @@
+# Binaries
+/flightapi
+*.exe
+
+# Env / secrets
+.env
+*.local
+
+# OS noise
+.DS_Store
+.deploy.env

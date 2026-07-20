@@ -1,0 +1,17 @@
+# Local Postgres for development. Start with:  docker compose up -d
+# Then run the app with:
+#   DATABASE_URL=postgres://flight:flight@localhost:5432/flightapi go run .
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flight
+      POSTGRES_PASSWORD: flight
+      POSTGRES_DB: flightapi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

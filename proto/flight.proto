@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package flight.v1;
+
+option go_package = "flightapi/internal/pb;pb";
+
+import "google/protobuf/timestamp.proto";
+
+// ---- domain messages ----
+
+message Airport {
+  string code = 1;
+  string name = 2;
+  string city = 3;
+  string country = 4;
+}
+
+message Flight {
+  int64 id = 1;
+  string from_code = 2;
+  string to_code = 3;
+  string airline = 4;
+  google.protobuf.Timestamp departure = 5;
+  google.protobuf.Timestamp arrival = 6;
+  double price = 7;
+}
+
+// ---- request / response messages ----
+
+message GetAirportRequest { string code = 1; }
+message GetAirportResponse { Airport airport = 1; }
+
+message GetFlightRequest { int64 id = 1; }
+message GetFlightResponse { Flight flight = 1; }
+
+message ListFlightsRequest {
+  string from = 1;
+  string to = 2;
+}
+message ListFlightsResponse { repeated Flight flights = 1; }
+
+message ListDeparturesRequest { string code = 1; }
+message ListDeparturesResponse { repeated Flight flights = 1; }
+
+message ListArrivalsRequest { string code = 1; }
+message ListArrivalsResponse { repeated Flight flights = 1; }
+
+// ---- service contract ----
+// The gateway is the gRPC client; flightservice is the gRPC server.
+service FlightService {
+  rpc GetAirport(GetAirportRequest) returns (GetAirportResponse);
+  rpc GetFlight(GetFlightRequest) returns (GetFlightResponse);
+  rpc ListFlights(ListFlightsRequest) returns (ListFlightsResponse);
+  rpc ListDepartures(ListDeparturesRequest) returns (ListDeparturesResponse);
+  rpc ListArrivals(ListArrivalsRequest) returns (ListArrivalsResponse);
+}
